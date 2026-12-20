@@ -97,12 +97,14 @@ export function Contact() {
                   ))}
                 </span>
               </li>
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#5a3424]" aria-hidden="true" />
-                <a href={`mailto:${contact.courriel}`} className="break-all transition-colors hover:text-gold-600">
-                  {contact.courriel}
-                </a>
-              </li>
+              {contact.courriel && (
+                <li className="flex gap-3">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#5a3424]" aria-hidden="true" />
+                  <a href={`mailto:${contact.courriel}`} className="break-all transition-colors hover:text-gold-600">
+                    {contact.courriel}
+                  </a>
+                </li>
+              )}
             </ul>
             <a
               href={contact.plan}

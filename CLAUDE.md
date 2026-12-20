@@ -2,8 +2,9 @@
 
 Site vitrine de Glorious Hall — salle événementielle à Bonamoussadi, Douala :
 mariages, anniversaires, séminaires, réceptions. Une seule page, déployée sur
-Vercel à chaque fusion dans `main`. Domaine déclaré : https://www.glorioushall.com
-(`VITE_SITE_URL` dans `.env`).
+Vercel à chaque fusion dans `main`. Adresse publique :
+https://glorious-hall-4wah.vercel.app (`VITE_SITE_URL` dans `.env`). Le domaine
+glorioushall.com a expiré : voir « Points connus ».
 
 ## Avant toute chose
 
@@ -106,4 +107,10 @@ npm run format:check   # rien a reformater
   décorateur est sa signature : à n'enlever qu'avec son accord.
 - `.env` est suivi par git. Il ne contient que le domaine public ; aucun
   secret ne doit y entrer.
+- Le domaine glorioushall.com a expiré. Le site n'est en ligne qu'à l'adresse
+  vercel.app, et il n'affiche plus d'adresse électronique : l'ancienne
+  (info@glorioushall.com) dépendait de ce domaine. Quand un domaine sera
+  rattaché au projet Vercel : le mettre dans `.env`, rediriger l'adresse
+  vercel.app vers lui, et renseigner `COURRIEL` dans `src/content/site.ts`
+  avec une adresse qui reçoit vraiment.
 - Aucun test automatisé, aucune vérification automatique sur les PR.

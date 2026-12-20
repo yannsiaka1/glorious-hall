@@ -28,7 +28,8 @@ export function StructuredData() {
         image: `${site.url}/og-image.jpg`,
         logo: `${site.url}/logo.png`,
         telephone: principal?.international,
-        email: contact.courriel,
+        // Absente du site, absente des données : JSON.stringify omet `undefined`.
+        email: contact.courriel ?? undefined,
         address: {
           '@type': 'PostalAddress',
           // Même découpage que la fiche Google : « Carrefour Témoin, Bonamoussadi » à Douala.
