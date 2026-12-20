@@ -34,9 +34,11 @@ type Lecture = { liste: Liste | null; index: number; precedent: number | null }
  * démarrent dès le premier affichage de la page prérendue, sans attendre le
  * JavaScript : le titre et l'image, les plus grands éléments de l'écran,
  * apparaissent plus tôt sur mobile. `delai` place chaque élément dans la
- * cascade (en secondes). Le mode cinéma, lui, reste animé en JavaScript.
+ * cascade (en secondes), arrondi au centième : les additions de décimales
+ * s'écrivaient sinon telles quelles dans la page (« 1.4500000000000002s »).
+ * Le mode cinéma, lui, reste animé en JavaScript.
  */
-const delai = (secondes: number) => ({ '--delai': `${secondes}s` }) as CSSProperties
+const delai = (secondes: number) => ({ '--delai': `${Math.round(secondes * 100) / 100}s` }) as CSSProperties
 /** Départ des éléments en cascade, après l'ombre. */
 const cascade = (rang: number) => delai(T_CONTENU + rang * 0.1)
 
