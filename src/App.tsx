@@ -11,6 +11,7 @@ import { Offer } from '@/components/sections/Offer'
 import { Services } from '@/components/sections/Services'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
+import { useProgressionSection } from '@/hooks/useProgressionSection'
 import { useZoneEtapes } from '@/lib/defileur'
 import { hautDansDocument } from '@/lib/steps'
 
@@ -27,7 +28,7 @@ function Page() {
   const offre = useRef<HTMLElement>(null)
 
   // 0 quand la section 2 entre par le bas, 1 quand elle recouvre entièrement le hero.
-  const { scrollYProgress: recouvrement } = useScroll({ target: offre, offset: ['start end', 'start start'] })
+  const recouvrement = useProgressionSection(offre, ['start end', 'start start'])
   const { scrollYProgress } = useScroll()
   const progression = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
