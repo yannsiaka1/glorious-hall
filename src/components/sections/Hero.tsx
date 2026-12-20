@@ -11,9 +11,14 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { arreter, lire, preparerVideoMuette } from '@/lib/media'
 import { useDefileur } from '@/lib/defileur'
 
-/** Chronologie du chargement : vidéo, puis ombre de gauche, puis contenu (en secondes). */
-const T_OMBRE = 0.55
-const T_CONTENU = 1.35
+/**
+ * Chronologie du chargement : vidéo, puis ombre de gauche, puis contenu (en
+ * secondes). Resserrée d'environ 0,6 s : avec 0,55 et 1,35, la page n'était
+ * complète qu'au bout de 3,4 s, même sur une connexion rapide, et paraissait
+ * lente à charger. L'ordre (image, ombre, contenu) ne change pas.
+ */
+const T_OMBRE = 0.3
+const T_CONTENU = 0.75
 /** Fondu enchaîné entre deux vidéos, en secondes. */
 const FONDU = 1.2
 /** La vidéo suivante commence à se charger ce nombre de secondes avant la fin de la courante. */
@@ -33,7 +38,7 @@ type Lecture = { liste: Liste | null; index: number; precedent: number | null }
  */
 const delai = (secondes: number) => ({ '--delai': `${secondes}s` }) as CSSProperties
 /** Départ des éléments en cascade, après l'ombre. */
-const cascade = (rang: number) => delai(T_CONTENU + rang * 0.12)
+const cascade = (rang: number) => delai(T_CONTENU + rang * 0.1)
 
 type VideoDeFondProps = {
   clip: Clip
