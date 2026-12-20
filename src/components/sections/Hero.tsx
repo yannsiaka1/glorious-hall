@@ -203,7 +203,12 @@ export function Hero({ recouvrement }: Props) {
   const assombri = useTransform(recouvrement, [0, 1], [0, 0.7])
   const arrondi = useTransform(recouvrement, [0, 1], [56, 80])
 
-  const rendus = [...new Set([precedent, index, suivant])].filter(
+  // La vidéo suivante n'entre dans la page qu'à l'approche du changement
+  // (ANTICIPATION). Présente dès l'ouverture, elle téléchargeait aussitôt son
+  // début (0,6 Mo mesurés) en même temps que la vidéo courante, pour une vidéo
+  // qui ne s'affiche qu'une minute plus tard.
+  const suivanteUtile = anticipe !== null && anticipe === courant?.slug
+  const rendus = [...new Set([precedent, index, ...(suivanteUtile ? [suivant] : [])])].filter(
     (i): i is number => i !== null && clips[i] !== undefined,
   )
   const premierPortrait = heroPortrait[0]
