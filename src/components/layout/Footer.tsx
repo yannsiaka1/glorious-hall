@@ -147,12 +147,14 @@ export function Footer() {
                   ))}
                 </span>
               </li>
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 h-6 w-6 shrink-0 text-gold-300" aria-hidden="true" />
-                <a href={`mailto:${contact.courriel}`} className="break-all hover:text-gold-300">
-                  {contact.courriel}
-                </a>
-              </li>
+              {contact.courriel && (
+                <li className="flex gap-3">
+                  <Mail className="mt-0.5 h-6 w-6 shrink-0 text-gold-300" aria-hidden="true" />
+                  <a href={`mailto:${contact.courriel}`} className="break-all hover:text-gold-300">
+                    {contact.courriel}
+                  </a>
+                </li>
+              )}
             </ul>
           </address>
         </Reveal>

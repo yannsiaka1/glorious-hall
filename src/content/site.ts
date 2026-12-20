@@ -10,6 +10,16 @@
  */
 
 const NUMERO_WHATSAPP = '237640823166'
+
+/**
+ * Adresse électronique affichée dans le contact, le pied de page et les
+ * données lues par Google, ou `null` pour n'en afficher aucune.
+ *
+ * L'ancienne, info@glorioushall.com, dépendait du domaine glorioushall.com,
+ * qui a expiré : un message écrit à cette adresse ne pouvait plus arriver. Mettre
+ * ici une adresse qui reçoit vraiment ; tout le site la reprend.
+ */
+const COURRIEL: string | null = null
 const MESSAGE_WHATSAPP = 'Bonjour, j’aimerais avoir plus d’informations sur vos services.'
 
 export const site = {
@@ -28,7 +38,7 @@ export const contact = {
     { libelle: '+237 6 72 96 23 64', lien: 'tel:+237672962364', international: '+237672962364' },
     { libelle: '+237 6 40 82 31 66', lien: 'tel:+237640823166', international: '+237640823166' },
   ],
-  courriel: 'info@glorioushall.com',
+  courriel: COURRIEL,
   adresse: {
     rue: 'Carrefour Témoin',
     quartier: 'Bonamoussadi',
