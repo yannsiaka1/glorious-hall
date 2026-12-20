@@ -1,6 +1,6 @@
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from 'motion/react'
 import { Play, Volume2, VolumeX, X } from 'lucide-react'
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { preload } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import { EASE } from '@/lib/animation'
@@ -34,6 +34,15 @@ type Lecture = { liste: Liste | null; index: number; precedent: number | null }
 const delai = (secondes: number) => ({ '--delai': `${secondes}s` }) as CSSProperties
 /** Départ des éléments en cascade, après l'ombre. */
 const cascade = (rang: number) => delai(T_CONTENU + rang * 0.12)
+
+/**
+ * Faux pour le second clic d'un double-clic, que les boutons à bascule (lecture,
+ * son) ignorent. Sur ordinateur, beaucoup de visiteurs double-cliquent sur un
+ * bouton lecture : le premier clic ouvrait le mode cinéma, le second le
+ * refermait aussitôt, et rien ne semblait se passer. Le clavier donne 0 : il
+ * passe.
+ */
+const estClicSimple = (evenement: MouseEvent) => evenement.detail <= 1
 
 type VideoDeFondProps = {
   clip: Clip
@@ -391,7 +400,9 @@ export function Hero({ recouvrement }: Props) {
             type="button"
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            onClick={() => setMuet((valeur) => !valeur)}
+            onClick={(evenement) => {
+              if (estClicSimple(evenement)) setMuet((valeur) => !valeur)
+            }}
             aria-label={muet ? 'Activer le son' : 'Couper le son'}
             className="grid h-12 w-12 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-white hover:text-ink"
           >
@@ -400,7 +411,11 @@ export function Hero({ recouvrement }: Props) {
         )}
         <button
           type="button"
-          onClick={cinema ? sortirCinema : entrerCinema}
+          onClick={(evenement) => {
+            if (!estClicSimple(evenement)) return
+            if (cinema) sortirCinema()
+            else entrerCinema()
+          }}
           aria-label={cinema ? 'Fermer la vidéo' : 'Regarder la vidéo'}
           aria-pressed={cinema}
           className="group relative grid h-16 w-16 place-items-center rounded-full bg-black/35 backdrop-blur-sm md:h-24 md:w-24"

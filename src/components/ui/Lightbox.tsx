@@ -19,6 +19,17 @@ type FenetreProps = {
 }
 
 /**
+ * Après l'ouverture, temps pendant lequel un clic sur le fond ne ferme pas la
+ * fenêtre (ms) : la durée de son apparition (0,5 s pour la vidéo).
+ *
+ * Sur ordinateur, beaucoup de visiteurs double-cliquent sur une vignette,
+ * comme sur un fichier vidéo. Le premier clic ouvre la fenêtre ; le second
+ * arrivait sur le fond sombre, qui la refermait aussitôt : la vidéo semblait
+ * ne jamais s'ouvrir.
+ */
+const DELAI_AVANT_FERMETURE_PAR_LE_FOND = 500
+
+/**
  * Fenêtre modale native (`<dialog>` ouvert avec showModal) : le navigateur
  * garde le focus à l'intérieur, rend le reste de la page inerte et gère la
  * touche Échap. Elle reste montée pendant l'animation de sortie.
@@ -37,15 +48,34 @@ function Fenetre({ videos, index, onChange }: FenetreProps) {
     const dialogue = fenetre.current
     if (!dialogue) return
     const focusPrecedent = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const ouverteA = performance.now()
+    let appuiSurLeFond = false
+
     // Un clic sur le fond (le dialogue lui-même, hors de son contenu) ferme la
-    // fenêtre ; au clavier, Échap fait de même (événement « cancel »).
-    const surClicFond = (evenement: MouseEvent) => {
-      if (evenement.target === dialogue) fermerRef.current()
+    // fenêtre ; au clavier, Échap fait de même (événement « cancel »). Seul un
+    // clic voulu compte :
+    // - l'appui et le relâchement ont lieu tous deux sur le fond : une barre
+    //   de lecture tirée puis relâchée hors de la vidéo ne ferme rien ;
+    // - ce n'est pas le second clic d'un double-clic (`detail` > 1) ;
+    // - l'apparition de la fenêtre est terminée (voir le délai plus haut).
+    const surAppui = (evenement: PointerEvent) => {
+      appuiSurLeFond = evenement.target === dialogue
     }
+    const surClicFond = (evenement: MouseEvent) => {
+      const voulu =
+        appuiSurLeFond &&
+        evenement.target === dialogue &&
+        evenement.detail <= 1 &&
+        performance.now() - ouverteA > DELAI_AVANT_FERMETURE_PAR_LE_FOND
+      appuiSurLeFond = false
+      if (voulu) fermerRef.current()
+    }
+    dialogue.addEventListener('pointerdown', surAppui)
     dialogue.addEventListener('click', surClicFond)
     dialogue.showModal()
     defileur.bloquer()
     return () => {
+      dialogue.removeEventListener('pointerdown', surAppui)
       dialogue.removeEventListener('click', surClicFond)
       dialogue.close()
       defileur.debloquer()
