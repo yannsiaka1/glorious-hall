@@ -1,10 +1,11 @@
-import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
+import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useTransform } from 'motion/react'
 import { ChevronRight, Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { LogoScene } from '@/components/ui/LogoScene'
 import { EASE } from '@/lib/animation'
 import { filtresGalerie, galerie, type FiltreGalerie, type VideoGalerie } from '@/content/videos'
+import { useProgressionSection } from '@/hooks/useProgressionSection'
 import { cn } from '@/lib/cn'
 import { arreter, lire, preparerVideoMuette } from '@/lib/media'
 import { useZoneEtapes } from '@/lib/defileur'
@@ -184,8 +185,8 @@ export function Gallery() {
     },
   })
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const { scrollYProgress: approche } = useScroll({ target: ref, offset: ['start end', 'start start'] })
+  const scrollYProgress = useProgressionSection(ref, ['start start', 'end end'])
+  const approche = useProgressionSection(ref, ['start end', 'start start'])
   const arrondi = useTransform(approche, [0.7, 1], ['9rem', '0rem'])
   const opaciteContenu = useTransform(scrollYProgress, [0.1, 0.6], [1, 0])
   const decalageContenu = useTransform(scrollYProgress, [0.1, 0.6], [0, -60])

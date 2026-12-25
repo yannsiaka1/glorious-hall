@@ -1,9 +1,10 @@
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion, useTransform } from 'motion/react'
 import { MessageCircle } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import ceremonie from '@/assets/img/ceremonie-exterieur.webp'
 import { Counter } from '@/components/ui/Counter'
 import { MaskLine, Reveal } from '@/components/ui/Reveal'
+import { useProgressionSection } from '@/hooks/useProgressionSection'
 import { EASE } from '@/lib/animation'
 import { chiffres } from '@/content/offre'
 import { cn } from '@/lib/cn'
@@ -19,7 +20,7 @@ const Gras = ({ children }: { children: ReactNode }) => <strong className="font-
 export function About() {
   const ref = useRef<HTMLElement>(null)
   const defileur = useDefileur()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const scrollYProgress = useProgressionSection(ref, ['start end', 'end start'])
   const decalagePhoto = useTransform(scrollYProgress, [0, 1], ['-7%', '7%'])
 
   return (

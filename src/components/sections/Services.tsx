@@ -1,16 +1,9 @@
-import {
-  AnimatePresence,
-  motion,
-  useAnimate,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'motion/react'
+import { AnimatePresence, motion, useAnimate, useMotionValueEvent, useReducedMotion, useTransform } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Fragment, useRef, useState, type CSSProperties } from 'react'
 import branche from '@/assets/img/branche-doree.webp'
 import { Highlight } from '@/components/ui/Highlight'
+import { useProgressionSection } from '@/hooks/useProgressionSection'
 import { EASE } from '@/lib/animation'
 import { services, type Service } from '@/content/services'
 import { useDefileur, useZoneEtapes } from '@/lib/defileur'
@@ -138,7 +131,7 @@ export function Services() {
   })
 
   // Barre de défilement, clavier natif, lien d'ancre : on suit aussi la position brute.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const scrollYProgress = useProgressionSection(ref, ['start start', 'end end'])
   useMotionValueEvent(scrollYProgress, 'change', (progression) => {
     if (!enCoursDePas()) afficher(Math.round(Math.min(1, Math.max(0, progression)) * (NOMBRE - 1)))
   })
