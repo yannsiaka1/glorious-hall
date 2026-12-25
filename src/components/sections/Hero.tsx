@@ -11,9 +11,14 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { arreter, lire, preparerVideoMuette } from '@/lib/media'
 import { useDefileur } from '@/lib/defileur'
 
-/** Chronologie du chargement : vidéo, puis ombre de gauche, puis contenu (en secondes). */
-const T_OMBRE = 0.55
-const T_CONTENU = 1.35
+/**
+ * Chronologie du chargement : vidéo, puis ombre de gauche, puis contenu (en
+ * secondes). Resserrée d'environ 0,6 s : avec 0,55 et 1,35, la page n'était
+ * complète qu'au bout de 3,4 s, même sur une connexion rapide, et paraissait
+ * lente à charger. L'ordre (image, ombre, contenu) ne change pas.
+ */
+const T_OMBRE = 0.3
+const T_CONTENU = 0.75
 /** Fondu enchaîné entre deux vidéos, en secondes. */
 const FONDU = 1.2
 /** La vidéo suivante commence à se charger ce nombre de secondes avant la fin de la courante. */
@@ -29,11 +34,13 @@ type Lecture = { liste: Liste | null; index: number; precedent: number | null }
  * démarrent dès le premier affichage de la page prérendue, sans attendre le
  * JavaScript : le titre et l'image, les plus grands éléments de l'écran,
  * apparaissent plus tôt sur mobile. `delai` place chaque élément dans la
- * cascade (en secondes). Le mode cinéma, lui, reste animé en JavaScript.
+ * cascade (en secondes), arrondi au centième : les additions de décimales
+ * s'écrivaient sinon telles quelles dans la page (« 1.4500000000000002s »).
+ * Le mode cinéma, lui, reste animé en JavaScript.
  */
-const delai = (secondes: number) => ({ '--delai': `${secondes}s` }) as CSSProperties
+const delai = (secondes: number) => ({ '--delai': `${Math.round(secondes * 100) / 100}s` }) as CSSProperties
 /** Départ des éléments en cascade, après l'ombre. */
-const cascade = (rang: number) => delai(T_CONTENU + rang * 0.12)
+const cascade = (rang: number) => delai(T_CONTENU + rang * 0.1)
 
 type VideoDeFondProps = {
   clip: Clip
@@ -203,7 +210,12 @@ export function Hero({ recouvrement }: Props) {
   const assombri = useTransform(recouvrement, [0, 1], [0, 0.7])
   const arrondi = useTransform(recouvrement, [0, 1], [56, 80])
 
-  const rendus = [...new Set([precedent, index, suivant])].filter(
+  // La vidéo suivante n'entre dans la page qu'à l'approche du changement
+  // (ANTICIPATION). Présente dès l'ouverture, elle téléchargeait aussitôt son
+  // début (0,6 Mo mesurés) en même temps que la vidéo courante, pour une vidéo
+  // qui ne s'affiche qu'une minute plus tard.
+  const suivanteUtile = anticipe !== null && anticipe === courant?.slug
+  const rendus = [...new Set([precedent, index, ...(suivanteUtile ? [suivant] : [])])].filter(
     (i): i is number => i !== null && clips[i] !== undefined,
   )
   const premierPortrait = heroPortrait[0]

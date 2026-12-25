@@ -13,6 +13,13 @@
  * Le script retire aussi le manifeste de données que vite-react-ssg écrit
  * pour les sites à plusieurs pages, inutile pour une page unique.
  *
+ * Enfin, il annonce dès la page le module d'hydratation (`client-….js`, la
+ * partie de React qui rend la page interactive). Le script principal ne le
+ * demande qu'une fois lui-même téléchargé et lu : deux téléchargements à la
+ * suite, alors que le navigateur peut les faire ensemble. Sur un téléphone en
+ * 4G, c'est un aller-retour réseau de moins avant que la page réponde et que
+ * la vidéo d'ouverture démarre.
+ *
  *   node scripts/externaliser-scripts.mjs
  */
 import { createHash } from 'node:crypto'
@@ -38,6 +45,18 @@ for (const trouve of [...html.matchAll(motif)]) {
   html = html.replace(trouve[0], `<script src="/${fichier}"></script>`)
   sortis += 1
 }
+
+// Module d'hydratation annoncé juste après le script principal (voir en tête).
+const hydratation = (await readdir(join(DIST, 'assets'))).filter((nom) => /^client-[\w-]+\.js$/.test(nom))
+const principal = html.match(/<script type="module"[^>]*\bsrc="[^"]+"[^>]*><\/script>/)
+let annonce = 'module d’hydratation non annoncé'
+if (hydratation.length === 1 && principal) {
+  html = html.replace(
+    principal[0],
+    `${principal[0]}<link rel="modulepreload" crossorigin href="/assets/${hydratation[0]}">`,
+  )
+  annonce = `module d’hydratation annoncé (${hydratation[0]})`
+}
 await writeFile(PAGE, html, 'utf8')
 
 for (const nom of await readdir(DIST)) {
@@ -46,4 +65,5 @@ for (const nom of await readdir(DIST)) {
 
 console.log(
   sortis === 0 ? 'Aucun script en ligne à sortir.' : `${sortis} script(s) en ligne déplacé(s) vers un fichier.`,
+  `Puis ${annonce}.`,
 )
