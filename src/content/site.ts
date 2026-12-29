@@ -9,6 +9,8 @@
  * génériques des vidéos officielles.
  */
 
+import { avis } from '@/content/avis'
+
 const NUMERO_WHATSAPP = '237640823166'
 
 /**
@@ -56,7 +58,8 @@ export const contact = {
   plan: 'https://www.google.com/maps/search/?api=1&query=Carrefour+T%C3%A9moin+Bonamoussadi+Douala',
 } as const
 
-export const navigation = [
+/** Sections que la navigation peut montrer, dans l'ordre de la page. */
+const SECTIONS = [
   { id: 'accueil', libelle: 'Accueil' },
   { id: 'services', libelle: 'Nos services' },
   { id: 'galerie', libelle: 'Galerie' },
@@ -65,4 +68,11 @@ export const navigation = [
   { id: 'contact', libelle: 'Contact' },
 ] as const
 
-export type SectionId = (typeof navigation)[number]['id']
+export type SectionId = (typeof SECTIONS)[number]['id']
+
+/**
+ * Liens de l'en-tête et du pied de page. « Avis » n'y figure que si la section
+ * existe : sans aucun avis publié, elle n'est pas affichée et le lien ne
+ * mènerait nulle part (voir `avis.ts`).
+ */
+export const navigation = SECTIONS.filter(({ id }) => id !== 'avis' || avis.length > 0)

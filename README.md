@@ -40,7 +40,7 @@ src/
 │   ├── offre.ts          Capacité (150 + 170 = 320), atouts, prestations, chiffres
 │   ├── services.ts       Diapositives « Nos services »
 │   ├── videos.ts         Vidéos du hero (paysage / portrait) et de la galerie
-│   └── avis.ts           Avis (exemples à remplacer)
+│   └── avis.ts           Avis des clients (vide : section et lien masqués)
 ├── components/
 │   ├── layout/           En-tête, pied de page, défilement, données structurées
 │   ├── sections/         Une section de la page = un composant
@@ -143,8 +143,8 @@ Pour un CDN : un fichier JSON « chemin → adresse » passé au build
 
 ## À compléter avant la mise en ligne
 
-1. **Avis** — `src/content/avis.ts` contient des avis d'exemple, signalés comme tels à l'écran : à remplacer par de
-   vrais avis clients, avec leur accord.
+1. **Avis** — `src/content/avis.ts` est vide : la section « Leurs avis » et le lien « Avis » sont masqués. Ils
+   reviennent dès qu'un vrai avis client y est ajouté, avec l'accord de son auteur.
 2. **Domaine** — vérifier `VITE_SITE_URL` dans `.env`.
 3. **Mentions légales et politique de confidentialité** — à rédiger.
 

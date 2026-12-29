@@ -1,10 +1,19 @@
 /**
  * Avis affichés dans la section « Leurs avis ».
  *
- * ⚠ AVIS D'EXEMPLE — à remplacer par de vrais avis de clients (Google, Facebook,
- * WhatsApp), avec leur accord. Ils servent à mettre la navigation en place et
- * sont signalés comme exemples à l'écran (`source`) tant qu'ils restent là.
- * Le carrousel s'adapte au nombre d'avis : on en ajoute ou retire librement.
+ * La liste est vide tant qu'aucun client n'a donné d'avis : la section et le
+ * lien « Avis » de la navigation (en-tête et pied de page) sont alors masqués.
+ * Ils reviennent d'eux-mêmes dès qu'un avis est ajouté ici, sans rien changer
+ * ailleurs.
+ *
+ * On n'ajoute que de vrais avis (Google, Facebook, WhatsApp), avec l'accord de
+ * leurs auteurs. Le carrousel s'adapte à leur nombre. Un avis s'écrit ainsi :
+ *
+ *   {
+ *     citation: 'Le texte de l’avis, tel que le client l’a écrit.',
+ *     auteur: 'Prénom ou type d’événement',
+ *     source: 'Avis Google, mois et année',
+ *   },
  */
 export type Avis = {
   citation: string
@@ -12,37 +21,4 @@ export type Avis = {
   source: string
 }
 
-const EXEMPLE = 'Avis d’exemple, à remplacer'
-
-export const avis: Avis[] = [
-  {
-    citation:
-      'Une révélation. J’ai découvert la salle sur internet et leur équipe a sublimé mon mariage par un savoir-faire d’exception. Glorious Hall n’est pas une marque, c’est un art de vivre.',
-    auteur: 'Mariage',
-    source: EXEMPLE,
-  },
-  {
-    citation:
-      'Nous avions peur de manquer de place : la salle et le jardin ont accueilli tout le monde sans difficulté, et la décoration était exactement celle de nos croquis.',
-    auteur: 'Anniversaire',
-    source: EXEMPLE,
-  },
-  {
-    citation:
-      'Climatisation, sonorisation, groupe électrogène : tout a fonctionné du début à la fin de notre séminaire. Une équipe réactive et attentionnée.',
-    auteur: 'Séminaire',
-    source: EXEMPLE,
-  },
-  {
-    citation:
-      'De la mairie sur place jusqu’à la soirée dansante, nous n’avons eu à nous occuper de rien. Nos invités en parlent encore.',
-    auteur: 'Mariage civil',
-    source: EXEMPLE,
-  },
-  {
-    citation:
-      'Un cadre élégant, un accueil chaleureux et une organisation sans fausse note pour le baptême de notre fils.',
-    auteur: 'Baptême',
-    source: EXEMPLE,
-  },
-]
+export const avis: Avis[] = []
