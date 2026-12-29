@@ -70,6 +70,7 @@ export function Testimonials() {
     else if (info.offset.x > SEUIL_GLISSE || info.velocity.x > SEUIL_VITESSE) aller(index - 1)
   }
 
+  // Aucun avis publié : pas de section (le lien « Avis » disparaît aussi, voir site.ts).
   if (!courant) return null
 
   return (

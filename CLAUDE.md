@@ -59,9 +59,9 @@ doit être discutée, et la politique mise à jour dans la même PR.
 
 **Rien n'est inventé dans les contenus.** Tarifs, capacités, numéros,
 prestations : si l'information n'a pas été fournie, on ne la met pas et on la
-demande. Les avis de `src/content/avis.ts` sont des exemples, signalés comme
-tels à l'écran : ils le restent tant qu'ils n'ont pas été remplacés par de
-vrais avis, donnés avec l'accord de leurs auteurs.
+demande. `src/content/avis.ts` ne reçoit que de vrais avis, donnés avec
+l'accord de leurs auteurs. Tant qu'il est vide, la section « Leurs avis » et le
+lien « Avis » de la navigation sont masqués ; ils reviennent au premier avis.
 
 **Une nouvelle vidéo passe par `scripts/encoder-video.sh`**, puis se déclare
 dans `src/content/videos.ts` avec son `debut` et sa `fin`, **à son rang de
@@ -97,8 +97,8 @@ npm run format:check   # rien a reformater
 
 ## Points connus, non traités
 
-- Les avis sont des exemples (`src/content/avis.ts`), à remplacer par de vrais
-  avis clients.
+- Aucun avis client publié : la section est masquée (`src/content/avis.ts`),
+  en attendant de vrais avis.
 - Mentions légales et politique de confidentialité : à rédiger.
 - Trois vidéos du hero sur téléphone portent un filigrane :
   `anniversaire-baby-boss` et `mariage-vert-blanc` celui du décorateur,
